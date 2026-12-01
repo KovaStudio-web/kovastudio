@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruiseñor Comercial | Motores, Repuestos y Servicio Automotor</title>
+  <style>
+    :root {
+      --bg: #080a0e;
+      --card: #11151e;
+      --card-2: #181e2b;
+      --ink: #f5f7fa;
+      --muted: #9aa6b8;
+      --line: rgba(255, 255, 255, 0.08);
+      --brand: #ff3b30;
+      --brand-dim: rgba(255, 59, 48, 0.14);
+      --wa: #22c55e;
+      --wa-hover: #16a34a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--ink); line-height: 1.45; }
+    button, input, select { font-family: inherit; }
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(8, 10, 14, 0.93);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      padding: 14px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark { display: flex; flex-direction: column; line-height: 1.05; }
+    .brand-mark .name { font-size: 1.15rem; font-weight: 900; letter-spacing: 0.5px; text-transform: uppercase; }
+    .brand-mark .name span { color: var(--brand); }
+    .brand-mark .tag { font-size: 0.68rem; color: var(--muted); letter-spacing: 0.8px; text-transform: uppercase; }
+
+    nav { display: flex; gap: 20px; font-size: 0.88rem; color: var(--muted); }
+    nav a:hover { color: var(--ink); }
+
+    .header-right { display: flex; align-items: center; gap: 10px; }
+
+    .vendor-link {
+      font-size: 0.78rem;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      background: var(--card);
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+    .vendor-link:hover { color: var(--ink); border-color: rgba(255,255,255,0.22); }
+
+    .cart-pill {
+      background: var(--card-2);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cart-count {
+      background: var(--brand);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .wrap { max-width: 1200px; margin: auto; padding: 26px 6% 60px; }
+
+    /* Portada con identidad */
+    .hero-shop {
+      background: linear-gradient(125deg, #121722 0%, #1e1014 100%);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 30px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #ff7c74;
+      margin-bottom: 10px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--wa); }
+    .hero-shop h1 { font-size: clamp(1.6rem, 3.2vw, 2.25rem); font-weight: 900; line-height: 1.12; margin-bottom: 8px; }
+    .hero-shop h1 em { font-style: normal; color: var(--brand); }
+    .hero-shop p { color: var(--muted); font-size: 0.94rem; max-width: 590px; }
+
+    /* Sección Nosotros / Identidad */
+    .identity-section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 26px;
+      margin-bottom: 28px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .sec-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #ff7c74;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .identity-section h2 { font-size: 1.45rem; font-weight: 900; margin-bottom: 10px; }
+    .identity-section p { color: var(--muted); font-size: 0.92rem; margin-bottom: 12px; }
+    .identity-quote {
+      border-left: 3px solid var(--brand);
+      padding-left: 14px;
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .pillar {
+      background: var(--card-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .pillar strong { display: block; font-size: 0.95rem; margin-bottom: 3px; }
+    .pillar span { font-size: 0.78rem; color: var(--muted); }
+
+    /* Encabezado de unidades */
+    .vitrina-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .vitrina-head h2 { font-size: 1.45rem; font-weight: 900; }
+    .vitrina-head p { color: var(--muted); font-size: 0.88rem; }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .cats { display: flex; gap: 8px; flex-wrap: wrap; }
+    .cat-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cat-btn.active, .cat-btn:hover {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+
+    .search {
+      flex: 1;
+      min-width: 210px;
+      max-width: 320px;
+      padding: 9px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .search:focus { border-color: var(--brand); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: rgba(255, 59, 48, 0.45); }
+
+    .media {
+      height: 145px;
+      background: radial-gradient(circle at 75% 25%, rgba(255, 59, 48, 0.2), transparent 65%), var(--card-2);
+      border-bottom: 1px solid var(--line);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .media-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      background: var(--brand-dim);
+      color: #ff7c74;
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+    .stock { font-size: 0.72rem; color: #86efac; font-weight: 700; }
+    .stock.agotado { color: #fca5a5; }
+    .media-title { font-size: 1.12rem; font-weight: 900; }
+    .media-spec { font-size: 0.78rem; color: var(--muted); }
+
+    .body { padding: 15px; }
+    .title { font-size: 1.04rem; font-weight: 800; margin-bottom: 5px; }
+    .desc { font-size: 0.84rem; color: var(--muted); margin-bottom: 12px; }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      margin-bottom: 12px;
+    }
+    .price { font-size: 1.12rem; font-weight: 900; }
+    .subp { font-size: 0.74rem; color: var(--muted); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-red { background: var(--brand); color: #fff; }
+    .btn-red:hover:not(:disabled) { background: #e02e24; }
+    .btn-wa { background: var(--wa); color: #05160b; }
+    .btn-wa:hover:not(:disabled) { background: var(--wa-hover); color: #fff; }
+
+    .card-btns { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 0 15px 15px; }
+
+    /* Carrito lateral */
+    .cart-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      position: sticky;
+      top: 76px;
+    }
+    .cart-box h2 { font-size: 1.08rem; margin-bottom: 4px; }
+    .cart-sub { font-size: 0.8rem; color: var(--muted); margin-bottom: 14px; }
+    .empty {
+      text-align: center;
+      padding: 22px 10px;
+      border: 1px dashed var(--line);
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-bottom: 14px;
+    }
+    .items { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; max-height: 280px; overflow-y: auto; }
+    .item {
+      background: var(--card-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .item-name { font-size: 0.85rem; font-weight: 700; }
+    .item-sub { font-size: 0.76rem; color: var(--muted); }
+    .qty { display: flex; align-items: center; gap: 6px; }
+    .qbtn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+    }
+    .total strong { font-size: 1.12rem; color: #86efac; }
+
+    .field { margin-bottom: 11px; }
+    .field label { display: block; font-size: 0.76rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    .field input, .field select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--card-2);
+      color: var(--ink);
+      font-size: 0.86rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 22px 6%;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    footer a { color: #ff7c74; font-weight: 600; }
+
+    @media (max-width: 940px) {
+      .identity-section { grid-template-columns: 1fr; }
+      .layout { grid-template-columns: 1fr; }
+      .cart-box { position: static; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="brand-mark">
+      <span class="name">RUISEÑOR <span>COMERCIAL</span></span>
+      <span class="tag">Motores • Repuestos • Servicio</span>
+    </a>
+
+    <nav>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#unidades">Unidades y Piezas</a>
+      <a href="#carrito">Mi Pedido</a>
+    </nav>
+
+    <div class="header-right">
+      <a href="vendedor.html" class="vendor-link">Panel Vendedor</a>
+      <button class="cart-pill" onclick="document.getElementById('carrito').scrollIntoView({ behavior: 'smooth' })">
+        Pedido <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero-shop">
+      <div>
+        <div class="hero-kicker"><span class="dot"></span> Ruiseñor Comercial • Santo Domingo</div>
+        <h1>Motores hechos para aguantar <em>la calle y el trabajo</em></h1>
+        <p>Elige tu motor, passola o repuesto, arma tu pedido en segundos y escríbenos directo por WhatsApp con atención clara y sin rodeos.</p>
+      </div>
+      <a href="#unidades" class="btn btn-red">Explorar Unidades</a>
+    </section>
+
+    <!-- Sección de Identidad / Nosotros -->
+    <section class="identity-section" id="nosotros">
+      <div>
+        <span class="sec-label">Quiénes somos</span>
+        <h2>Respaldo real para quien vive en movimiento</h2>
+        <p>
+          En <strong>Ruiseñor Comercial</strong> sabemos que un motor no es solo transporte: para muchos es la herramienta con la que se gana el día, se hace reparto o se mueve la familia.
+        </p>
+        <p>
+          Por eso trabajamos con opciones prácticas, repuestos a mano y trato directo por WhatsApp para que sepas qué llevas desde el primer momento.
+        </p>
+        <div class="identity-quote">
+          “Trato claro, unidades pensadas para el uso diario y respuesta directa sin dar vueltas.”
+        </div>
+      </div>
+
+      <div class="pillars">
+        <div class="pillar">
+          <strong>Uso Diario</strong>
+          <span>Modelos pensados para calle, trabajo y ruta</span>
+        </div>
+        <div class="pillar">
+          <strong>Piezas a Mano</strong>
+          <span>Repuestos y consumo sin perder tiempo</span>
+        </div>
+        <div class="pillar">
+          <strong>Trato Directo</strong>
+          <span>Hablas sin rodeos por WhatsApp</span>
+        </div>
+        <div class="pillar">
+          <strong>Opciones Claras</strong>
+          <span>Contado o consulta de facilidades</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="vitrina-head" id="unidades">
+      <div>
+        <span class="sec-label">Disponibilidad al día</span>
+        <h2>Unidades y Repuestos</h2>
+      </div>
+      <p>Filtra por línea o busca lo que necesitas y agrégalo a tu pedido.</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="cats">
+        <button class="cat-btn active" onclick="setCat('todos', this)">Todo</button>
+        <button class="cat-btn" onclick="setCat('motores', this)">Motores</button>
+        <button class="cat-btn" onclick="setCat('passolas', this)">Passolas</button>
+        <button class="cat-btn" onclick="setCat('repuestos', this)">Repuestos</button>
+        <button class="cat-btn" onclick="setCat('accesorios', this)">Accesorios</button>
+      </div>
+      <input type="text" class="search" id="searchInput" placeholder="Buscar CG, passola, pieza..." oninput="renderStore()" />
+    </div>
+
+    <div class="layout">
+      <div class="grid" id="storeGrid"></div>
+
+      <aside class="cart-box" id="carrito">
+        <h2>Tu Pedido</h2>
+        <p class="cart-sub">Envía tu selección directa al WhatsApp de Ruiseñor Comercial.</p>
+        <div id="cartView"></div>
+
+        <div class="field">
+          <label for="buyerName">Tu nombre</label>
+          <input type="text" id="buyerName" placeholder="Ej. Rafael Martínez" />
+        </div>
+        <div class="field">
+          <label for="buyerPay">Modalidad</label>
+          <select id="buyerPay">
+            <option value="Contado">Contado</option>
+            <option value="Financiamiento / Plan">Financiamiento / Plan</option>
+          </select>
+        </div>
+
+        <button class="btn btn-wa" style="width:100%;" onclick="sendCartWA()">
+          Enviar pedido por WhatsApp
+        </button>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    Ejemplo de tienda e-commerce diseñado por <strong>KovaStudio</strong> • <a href="https://kovastudio-web.github.io/kovastudio/" target="_blank" rel="noopener">kovastudio-web.github.io/kovastudio</a>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = "kovastudio_ruisenor_catalog_v2";
+    const CONFIG_KEY = "kovastudio_ruisenor_config_v2";
+
+    const DEFAULT_ITEMS = [
+      { id: 1, cat: "motores", catLabel: "Motores", title: "CG-200 Trabajo", spec: "200cc • 5 cambios", desc: "Motor rendidor para reparto, diligencias y trabajo diario.", price: 79500, status: "Disponible" },
+      { id: 2, cat: "passolas", catLabel: "Passolas", title: "Passola 150 Urbana", spec: "150cc • Automática", desc: "Cómoda y ágil para moverse en ciudad.", price: 84000, status: "Disponible" },
+      { id: 3, cat: "motores", catLabel: "Motores", title: "Doble Propósito 250", spec: "250cc • Todo terreno", desc: "Mayor despeje y fuerza para calles difíciles y ruta.", price: 112000, status: "Pocos en stock" },
+      { id: 4, cat: "repuestos", catLabel: "Repuestos", title: "Kit Arrastre Reforzado", spec: "Piñón, corona y cadena", desc: "Durabilidad para motores de trabajo continuo.", price: 2450, status: "Disponible" },
+      { id: 5, cat: "repuestos", catLabel: "Repuestos", title: "Pastillas y Zapatas", spec: "Frenos delanteros/traseros", desc: "Respuesta segura para el día a día.", price: 1350, status: "Disponible" },
+      { id: 6, cat: "accesorios", catLabel: "Accesorios", title: "Casco Integral Mate", spec: "Tallas M / L / XL", desc: "Protección cómoda para conducción diaria.", price: 3800, status: "Disponible" }
+    ];
+
+    let items = loadItems();
+    let cart = [];
+    let activeCat = "todos";
+
+    function loadItems() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length) return parsed;
+        }
+      } catch (e) {}
+      return DEFAULT_ITEMS.map(x => ({ ...x }));
+    }
+
+    function getWANumber() {
+      try {
+        const cfg = JSON.parse(localStorage.getItem(CONFIG_KEY) || "{}");
+        if (cfg.whatsapp && /^\d{10,15}$/.test(cfg.whatsapp.replace(/\D/g, ""))) {
+          return cfg.whatsapp.replace(/\D/g, "");
+        }
+      } catch (e) {}
+      return "18090000000";
+    }
+
+    function rd(n) {
+      return "RD$ " + Number(n || 0).toLocaleString("es-DO");
+    }
+
+    function esc(s = "") {
+      const d = document.createElement("div");
+      d.textContent = s;
+      return d.innerHTML;
+    }
+
+    function renderStore() {
+      items = loadItems();
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const grid = document.getElementById("storeGrid");
+
+      const filtered = items.filter(p => {
+        const okCat = activeCat === "todos" || p.cat === activeCat;
+        const okQ = !q || p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.spec.toLowerCase().includes(q);
+        return okCat && okQ;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1; padding:24px; text-align:center; color:var(--muted); background:var(--card); border:1px solid var(--line); border-radius:12px;">No se encontraron artículos con ese filtro.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const agotado = p.status.toLowerCase().includes("agotado");
+        return `
+          <article class="card">
+            <div>
+              <div class="media">
+                <div class="media-top">
+                  <span class="tag">${esc(p.catLabel)}</span>
+                  <span class="stock ${agotado ? "agotado" : ""}">${esc(p.status)}</span>
+                </div>
+                <div>
+                  <div class="media-title">${esc(p.title)}</div>
+                  <div class="media-spec">${esc(p.spec)}</div>
+                </div>
+              </div>
+              <div class="body">
+                <div class="title">${esc(p.title)}</div>
+                <p class="desc">${esc(p.desc)}</p>
+                <div class="price-row">
+                  <span class="price">${rd(p.price)}</span>
+                  <span class="subp">Referencia</span>
+                </div>
+              </div>
+            </div>
+            <div class="card-btns">
+              <button class="btn btn-red" ${agotado ? "disabled" : ""} onclick="addItem(${p.id})">Agregar</button>
+              <button class="btn btn-wa" ${agotado ? "disabled" : ""} onclick="buyNow(${p.id})">Comprar</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function addItem(id) {
+      const p = items.find(x => x.id === id);
+      if (!p) return;
+      const found = cart.find(c => c.id === id);
+      if (found) found.qty += 1;
+      else cart.push({ id: p.id, title: p.title, price: p.price, qty: 1 });
+      renderCart();
+    }
+
+    function changeQty(id, delta) {
+      const idx = cart.findIndex(c => c.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      const view = document.getElementById("cartView");
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById("cartCount").textContent = count;
+
+      if (!cart.length) {
+        view.innerHTML = `<div class="empty">Tu pedido está vacío.<br/>Toca <strong>Agregar</strong> en algún motor o repuesto.</div>`;
+        return;
+      }
+
+      view.innerHTML = `
+        <div class="items">
+          ${cart.map(i => `
+            <div class="item">
+              <div>
+                <div class="item-name">${esc(i.title)}</div>
+                <div class="item-sub">${rd(i.price * i.qty)}</div>
+              </div>
+              <div class="qty">
+                <button class="qbtn" onclick="changeQty(${i.id}, -1)">-</button>
+                <span>${i.qty}</span>
+                <button class="qbtn" onclick="changeQty(${i.id}, 1)">+</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+        <div class="total">
+          <span>Total:</span>
+          <strong>${rd(total)}</strong>
+        </div>
+      `;
+    }
+
+    function openWA(msg) {
+      const num = getWANumber();
+      window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function buyNow(id) {
+      const p = items.find(x => x.id === id);
+      if (!p) return;
+      openWA(`Hola, Ruiseñor Comercial. Quiero comprar/consultar: *${p.title}* (${rd(p.price)}).`);
+    }
+
+    function sendCartWA() {
+      if (!cart.length) {
+        alert("Agrega al menos un producto antes de enviar el pedido.");
+        return;
+      }
+      const name = (document.getElementById("buyerName").value || "").trim() || "un cliente";
+      const pay = document.getElementById("buyerPay").value;
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const lines = cart.map(i => `• ${i.qty}x ${i.title} — ${rd(i.price * i.qty)}`).join("\n");
+      openWA(`Hola, Ruiseñor Comercial. Soy *${name}* y quiero este pedido:\n\n${lines}\n\n*Total:* ${rd(total)}\n*Modalidad:* ${pay}`);
+    }
+
+    function setCat(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderStore();
+    }
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === STORAGE_KEY) renderStore();
+    });
+
+    renderStore();
+    renderCart();
+  </script>
+</body>
+</html>
