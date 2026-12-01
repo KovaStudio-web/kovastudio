@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel del Vendedor | Ruiseñor Comercial</title>
+  <style>
+    :root {
+      --bg: #080a0e;
+      --card: #11151e;
+      --card-2: #181e2b;
+      --ink: #f5f7fa;
+      --muted: #9aa6b8;
+      --line: rgba(255, 255, 255, 0.08);
+      --brand: #ff3b30;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--ink); line-height: 1.45; }
+    button, input, select, textarea { font-family: inherit; }
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(8, 10, 14, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      padding: 14px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo { font-size: 1.12rem; font-weight: 900; letter-spacing: 0.5px; text-transform: uppercase; }
+    .logo span { color: var(--brand); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .btn-red { background: var(--brand); color: #fff; }
+    .btn-ok { background: var(--ok); color: #05160b; }
+    .btn-dark { background: var(--card-2); color: var(--ink); border: 1px solid var(--line); }
+    .btn-danger { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
+
+    .wrap { max-width: 1180px; margin: auto; padding: 26px 6% 60px; }
+
+    .top-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 20px;
+      margin-bottom: 26px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .panel h2 { font-size: 1.08rem; margin-bottom: 4px; }
+    .sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 14px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.76rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--card-2);
+      color: var(--ink);
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .field textarea { min-height: 62px; resize: vertical; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat {
+      background: var(--card-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .stat strong { display: block; font-size: 1.25rem; }
+    .stat span { font-size: 0.75rem; color: var(--muted); }
+
+    /* Tabla de inventario */
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+    }
+    th { background: var(--card-2); color: var(--muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    tr:last-child td { border-bottom: none; }
+
+    .status-pill {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(34, 197, 94, 0.14);
+      color: #86efac;
+    }
+    .status-pill.warn { background: rgba(245, 158, 11, 0.15); color: #fcd34d; }
+    .status-pill.out { background: rgba(239, 68, 68, 0.15); color: #fca5a5; }
+
+    .row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .saved-msg { font-size: 0.8rem; color: #86efac; margin-left: 8px; }
+
+    @media (max-width: 900px) {
+      .top-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">RUISEÑOR <span>PANEL VENDEDOR</span></div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <a href="cliente.html" class="btn btn-ok">Ver Tienda del Cliente</a>
+      <button class="btn btn-dark btn-sm" onclick="exportJSON()">Exportar JSON</button>
+      <button class="btn btn-dark btn-sm" onclick="resetAll()">Restablecer base</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="top-grid">
+      <form class="panel" id="itemForm" onsubmit="saveItem(event)">
+        <h2 id="formTitle">Agregar Motor o Producto</h2>
+        <p class="sub">Lo que guardes aquí se actualiza automáticamente en la vista del cliente.</p>
+
+        <input type="hidden" id="editId" />
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="fTitle">Nombre del motor / producto *</label>
+            <input type="text" id="fTitle" placeholder="Ej. CG-200 Sport" required />
+          </div>
+          <div class="field">
+            <label for="fCat">Categoría *</label>
+            <select id="fCat">
+              <option value="motores">Motores</option>
+              <option value="passolas">Passolas</option>
+              <option value="repuestos">Repuestos</option>
+              <option value="accesorios">Accesorios</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fPrice">Precio (RD$) *</label>
+            <input type="number" id="fPrice" placeholder="Ej. 82000" min="0" required />
+          </div>
+          <div class="field">
+            <label for="fStatus">Disponibilidad</label>
+            <select id="fStatus">
+              <option value="Disponible">Disponible</option>
+              <option value="Pocos en stock">Pocos en stock</option>
+              <option value="Agotado">Agotado</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="fSpec">Ficha rápida / cilindraje</label>
+          <input type="text" id="fSpec" placeholder="Ej. 200cc • 5 cambios • Entrega inmediata" />
+        </div>
+
+        <div class="field">
+          <label for="fDesc">Descripción para el cliente</label>
+          <textarea id="fDesc" placeholder="Ej. Ideal para trabajo diario y ruta, bajo consumo."></textarea>
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="submit" class="btn btn-red" id="submitBtn">Guardar en catálogo</button>
+          <button type="button" class="btn btn-dark" onclick="cancelEdit()">Limpiar</button>
+        </div>
+      </form>
+
+      <div class="panel">
+        <h2>Ajustes de WhatsApp y Resumen</h2>
+        <p class="sub">Configura el número donde llegan los pedidos del cliente.</p>
+
+        <div class="stats">
+          <div class="stat">
+            <strong id="stTotal">0</strong>
+            <span>Artículos en catálogo</span>
+          </div>
+          <div class="stat">
+            <strong id="stAvail">0</strong>
+            <span>Disponibles</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="waInput">WhatsApp de Ruiseñor Comercial (1 + 10 dígitos)</label>
+          <input type="text" id="waInput" placeholder="18090000000" />
+        </div>
+
+        <div style="display:flex; align-items:center; flex-wrap:wrap;">
+          <button type="button" class="btn btn-dark btn-sm" onclick="saveConfig()">Guardar WhatsApp</button>
+          <span class="saved-msg" id="cfgSaved"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Producto / Motor</th>
+            <th>Categoría</th>
+            <th>Precio</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="vendorRows"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "kovastudio_ruisenor_catalog_v2";
+    const CONFIG_KEY = "kovastudio_ruisenor_config_v2";
+
+    const DEFAULT_ITEMS = [
+      { id: 1, cat: "motores", catLabel: "Motores", title: "CG-200 Trabajo", spec: "200cc • 5 cambios", desc: "Motor rendidor para reparto, diligencias y trabajo diario.", price: 79500, status: "Disponible" },
+      { id: 2, cat: "passolas", catLabel: "Passolas", title: "Passola 150 Urbana", spec: "150cc • Automática", desc: "Cómoda y ágil para moverse en ciudad.", price: 84000, status: "Disponible" },
+      { id: 3, cat: "motores", catLabel: "Motores", title: "Doble Propósito 250", spec: "250cc • Todo terreno", desc: "Mayor despeje y fuerza para calles difíciles y ruta.", price: 112000, status: "Pocos en stock" },
+      { id: 4, cat: "repuestos", catLabel: "Repuestos", title: "Kit Arrastre Reforzado", spec: "Piñón, corona y cadena", desc: "Durabilidad para motores de trabajo continuo.", price: 2450, status: "Disponible" },
+      { id: 5, cat: "repuestos", catLabel: "Repuestos", title: "Pastillas y Zapatas", spec: "Frenos delanteros/traseros", desc: "Respuesta segura para el día a día.", price: 1350, status: "Disponible" },
+      { id: 6, cat: "accesorios", catLabel: "Accesorios", title: "Casco Integral Mate", spec: "Tallas M / L / XL", desc: "Protección cómoda para conducción diaria.", price: 3800, status: "Disponible" }
+    ];
+
+    const CAT_MAP = {
+      motores: "Motores",
+      passolas: "Passolas",
+      repuestos: "Repuestos",
+      accesorios: "Accesorios"
+    };
+
+    let items = loadItems();
+
+    function loadItems() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length) return parsed;
+        }
+      } catch (e) {}
+      return DEFAULT_ITEMS.map(x => ({ ...x }));
+    }
+
+    function saveItems() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    }
+
+    function rd(n) {
+      return "RD$ " + Number(n || 0).toLocaleString("es-DO");
+    }
+
+    function esc(s = "") {
+      const d = document.createElement("div");
+      d.textContent = s;
+      return d.innerHTML;
+    }
+
+    function loadConfig() {
+      try {
+        const cfg = JSON.parse(localStorage.getItem(CONFIG_KEY) || "{}");
+        document.getElementById("waInput").value = cfg.whatsapp || "18090000000";
+      } catch (e) {}
+    }
+
+    function saveConfig() {
+      const clean = (document.getElementById("waInput").value || "").replace(/\D/g, "");
+      localStorage.setItem(CONFIG_KEY, JSON.stringify({ whatsapp: clean || "18090000000" }));
+      document.getElementById("waInput").value = clean || "18090000000";
+      const msg = document.getElementById("cfgSaved");
+      msg.textContent = "Guardado";
+      setTimeout(() => { msg.textContent = ""; }, 2000);
+    }
+
+    function renderVendor() {
+      document.getElementById("stTotal").textContent = items.length;
+      document.getElementById("stAvail").textContent = items.filter(i => !i.status.toLowerCase().includes("agotado")).length;
+
+      const tbody = document.getElementById("vendorRows");
+      tbody.innerHTML = items.map(i => {
+        let pillClass = "";
+        if (i.status.toLowerCase().includes("pocos")) pillClass = "warn";
+        if (i.status.toLowerCase().includes("agotado")) pillClass = "out";
+
+        return `
+          <tr>
+            <td>
+              <strong>${esc(i.title)}</strong><br/>
+              <span style="color:var(--muted); font-size:0.78rem;">${esc(i.spec)}</span>
+            </td>
+            <td>${esc(i.catLabel)}</td>
+            <td><strong>${rd(i.price)}</strong></td>
+            <td><span class="status-pill ${pillClass}">${esc(i.status)}</span></td>
+            <td>
+              <div class="row-actions">
+                <button class="btn btn-dark btn-sm" onclick="startEdit(${i.id})">Editar</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteItem(${i.id})">Borrar</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function saveItem(e) {
+      e.preventDefault();
+      const idVal = document.getElementById("editId").value;
+      const title = (document.getElementById("fTitle").value || "").trim();
+      const cat = document.getElementById("fCat").value;
+      const price = Number(document.getElementById("fPrice").value || 0);
+      const status = document.getElementById("fStatus").value;
+      const spec = (document.getElementById("fSpec").value || "").trim() || "Disponible";
+      const desc = (document.getElementById("fDesc").value || "").trim() || "Artículo disponible en Ruiseñor Comercial.";
+
+      if (!title) return;
+
+      if (idVal) {
+        const idx = items.findIndex(x => String(x.id) === String(idVal));
+        if (idx !== -1) {
+          items[idx] = { ...items[idx], title, cat, catLabel: CAT_MAP[cat] || "Tienda", price, status, spec, desc };
+        }
+      } else {
+        items.unshift({
+          id: Date.now(),
+          title,
+          cat,
+          catLabel: CAT_MAP[cat] || "Tienda",
+          price,
+          status,
+          spec,
+          desc
+        });
+      }
+
+      saveItems();
+      renderVendor();
+      cancelEdit();
+    }
+
+    function startEdit(id) {
+      const item = items.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById("editId").value = item.id;
+      document.getElementById("fTitle").value = item.title;
+      document.getElementById("fCat").value = item.cat;
+      document.getElementById("fPrice").value = item.price;
+      document.getElementById("fStatus").value = item.status;
+      document.getElementById("fSpec").value = item.spec;
+      document.getElementById("fDesc").value = item.desc;
+      document.getElementById("formTitle").textContent = "Editar Artículo";
+      document.getElementById("submitBtn").textContent = "Actualizar cambio";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function deleteItem(id) {
+      items = items.filter(x => x.id !== id);
+      saveItems();
+      renderVendor();
+    }
+
+    function cancelEdit() {
+      document.getElementById("editId").value = "";
+      document.getElementById("itemForm").reset();
+      document.getElementById("formTitle").textContent = "Agregar Motor o Producto";
+      document.getElementById("submitBtn").textContent = "Guardar en catálogo";
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(items, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "catalogo-ruisenor-comercial.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function resetAll() {
+      items = DEFAULT_ITEMS.map(x => ({ ...x }));
+      saveItems();
+      renderVendor();
+      cancelEdit();
+    }
+
+    loadConfig();
+    renderVendor();
+  </script>
+</body>
+</html>
